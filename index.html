@@ -38,50 +38,64 @@
   </header>
 
   <section id="fr" lang="fr">
-    <div class="sub">Dernière mise à jour : 12 novembre 2026 · Dante OS sur Google Play</div>
-    <div class="tldr"><strong>En bref.</strong> Dante OS ne contient ni publicité ni outil de statistiques et n'envoie aucun rapport de plantage. Tout ce qu'il garde reste sur ton téléphone. Deux exceptions : le magasin de thèmes communautaires, si tu t'y connectes avec Google pour publier, noter ou signaler, et la vérification de ton achat Dante Pro (une empreinte du téléphone, jamais son identifiant, et rien n'est gardé côté serveur sur Google Play).</div>
+    <div class="sub">Dernière mise à jour : 25 décembre 2026 · Dante OS sur Google Play</div>
+    <div class="tldr"><strong>En bref.</strong> Dante OS ne contient aucune publicité, ne fait aucune statistique sur toi et n'envoie aucun rapport de plantage. Tout ce qu'il garde reste sur ton téléphone. Deux exceptions : le magasin de thèmes communautaires, si tu t'y connectes avec Google pour publier, noter ou signaler, et la vérification de ton achat Dante Pro (une empreinte du téléphone, jamais son identifiant, et rien n'est gardé côté serveur sur Google Play).</div>
 
-    <h2>Ce que l'appli garde sur ton téléphone</h2>
-    <p>Tout reste dans l'espace privé de l'application, sur ton appareil, et disparaît quand tu la désinstalles :</p>
+    <h2>Ce que l'appli lit et garde sur ton téléphone</h2>
+    <p>Tout reste dans l'espace privé de l'application, sur ton appareil, et disparaît quand tu la désinstalles. Seuls les fichiers que tu enregistres toi-même dans tes dossiers (une vidéo de l'écran, par exemple) y restent.</p>
     <ul>
       <li>ta disposition et tes réglages (bureau, dock, pages, dossiers, thèmes, effets Dante FX, et l'image que tu choisis pour le bouclier) ;</li>
       <li>les photos et vidéos que tu choisis pour ton fond Dante FX, tes bulles et tes cadres du bureau : Dante OS en garde une copie dans son espace privé, et ne les envoie nulle part ;</li>
-      <li>la liste de tes applications, pour le tiroir et les icônes ;</li>
-      <li>tes notifications, seulement si tu actives l'accès aux notifications, pour le centre de notifications et les pastilles ;</li>
+      <li>la liste de tes applications, leurs autorisations, les traqueurs cachés dans leur code et, si tu donnes l'accès aux statistiques d'utilisation, quand elles servent et ce qu'elles consomment : pour le tiroir, les icônes et les pages qui te montrent ce qu'elles font (la Ruche, La Constellation, DEX Lab, l'audit réseau, les alertes) ;</li>
+      <li>tes notifications, seulement si tu actives l'accès aux notifications, pour le centre de notifications, les pastilles, la carte « En lecture » et l'Anti-arnaque (voir plus bas) ;</li>
       <li>les sources de données que tu ajoutes (adresses, clés d'API, flux d'actualités). Les clés d'API, ainsi que les mots de passe SSH et du module Fichiers, sont chiffrés avec une clé du Keystore d'Android ;</li>
-      <li>les conversations avec Dante IA et les souvenirs que tu lui demandes de retenir, ainsi que le modèle d'intelligence artificielle lui-même. L'assistant fonctionne entièrement sur le téléphone : tes conversations n'en sortent pas.</li>
+      <li>les conversations avec Dante IA et les souvenirs que tu lui demandes de retenir, ainsi que le modèle d'intelligence artificielle lui-même. L'assistant fonctionne entièrement sur le téléphone : tes conversations n'en sortent pas ;</li>
+      <li>La Constellation : tes choix, ce que tu as changé (pour pouvoir le défaire) et ses alertes. Pour dessiner sa carte, elle lit aussi le nom, la taille et la date de tes fichiers, si tu as donné l'accès aux fichiers ;</li>
+      <li>les historiques de tes modules (articles d'actualité, audit réseau, statistiques du filtre DNS).</li>
     </ul>
+
+    <h2>Anti-arnaque : messages et appels</h2>
+    <p><strong>Les messages.</strong> Si tu as activé l'accès aux notifications, l'Anti-arnaque lit les messages qui arrivent dans tes notifications (SMS, messageries, e-mails) pour repérer les arnaques. Tout se passe sur le téléphone, sans Internet : aucun message n'est envoyé nulle part. Un message normal n'est pas gardé. Seuls les messages suspects vont dans son journal (l'expéditeur, la date et le début du texte), que tu peux effacer. Avec Dante Pro, Dante IA peut relire un message douteux, toujours sur le téléphone. Dans Anti-arnaque, un bouton l'éteint.</p>
+    <p><strong>Les appels.</strong> Seulement si tu choisis Dante OS comme filtre d'appels dans Android : il voit alors le numéro qui t'appelle, pour reconnaître le démarchage et les numéros suspects. Dans les versions qui suivent la 6.4.1, tes contacts passent toujours, sauf un numéro que tu as bloqué toi-même. Les appels suspects et les numéros que tu bloques sont gardés sur le téléphone. Dante OS ne demande ni l'accès à tes SMS, ni ton journal d'appels, ni ta position.</p>
 
     <h2>Ce qui part sur Internet</h2>
     <p>Uniquement ce que tu utilises ou configures toi-même :</p>
     <ul>
-      <li><strong>Tes sources</strong> : les flux d'actualités, API et serveurs (SSH, SMB, FTP, SFTP, serveur personnel) que tu ajoutes reçoivent les requêtes que tu leur destines, avec les clés que tu as saisies. Les modèles du Magasin d'API (par exemple Open-Meteo, CoinGecko, NASA) ne sont contactés que quand tu les testes ou les ajoutes.</li>
-      <li><strong>Maison (Home Assistant)</strong> : si tu ajoutes ton Home Assistant dans Données, le module Maison lit l'état de tes volets, lumières et prises et leur envoie tes commandes. Ces échanges vont uniquement de ton téléphone à l'adresse de ton Home Assistant (en général chez toi, sur ton réseau), avec le jeton que tu as créé ; ni l'éditeur ni personne d'autre ne les reçoit.</li>
+      <li><strong>Tes sources</strong> : les flux d'actualités, API et serveurs (SSH, SMB, FTP, SFTP, serveur personnel) que tu ajoutes reçoivent les requêtes que tu leur destines, avec les clés que tu as saisies. Les modèles du Magasin d'API (par exemple Open-Meteo, CoinGecko, NASA) ne sont contactés que quand tu les testes ou les ajoutes. Les images des articles et l'icône des sites viennent directement de ces sites.</li>
+      <li><strong>Maison (Home Assistant)</strong> : si tu ajoutes ton Home Assistant dans Données, le module Maison lit l'état de tes volets, lumières et prises et leur envoie tes commandes. Ces échanges vont uniquement de ton téléphone à l'adresse de ton Home Assistant (en général chez toi, sur ton réseau), avec le jeton que tu as créé ; ni l'éditeur ni personne d'autre ne les reçoit. Tant que la page Maison est ouverte, Dante OS cherche aussi une Bbox de Bouygues Telecom sur ton réseau (à l'adresse mabbox.bytel.fr, sans mot de passe) pour montrer ton débit.</li>
       <li><strong>La recherche de flux</strong> : quand tu cherches les flux d'un site, Dante OS ouvre les pages de ce site pour les trouver.</li>
-      <li><strong>Dante IA</strong> : le modèle est téléchargé une fois depuis Hugging Face, quand tu le demandes. Si tu autorises l'accès à Internet dans ses réglages et que ta question le demande, il interroge DuckDuckGo, Wikipédia ou Open-Meteo avec les mots de ta recherche, sans aucun identifiant.</li>
-      <li><strong>Avec root seulement</strong> : si tu actives le filtre DNS, les listes publiques de blocage sont téléchargées depuis leurs sites.</li>
+      <li><strong>Dante IA</strong> : le modèle est téléchargé une fois depuis Hugging Face, quand tu le demandes. Si tu autorises l'accès à Internet dans ses réglages et que ta question le demande, il interroge DuckDuckGo, Wikipédia, les pages trouvées ou Open-Meteo avec les mots de ta recherche ou le nom de la ville, sans aucun identifiant. Un test de débit, si tu le demandes, passe par Cloudflare.</li>
+      <li><strong>Ton adresse IP publique</strong> : elle n'est demandée au site api.ipify.org que si tu touches « Afficher » dans les Réglages.</li>
+      <li><strong>Avec root seulement</strong> : si tu actives le filtre DNS, les listes publiques de blocage sont téléchargées depuis GitHub. Les demandes qu'il laisse passer vont au serveur DNS de ton réseau, ou à défaut à Cloudflare, Quad9 ou Google.</li>
+      <li><strong>« Traduire l'écran » (avec root, jusqu'à la version 6.4.1)</strong> : la lecture et la traduction se font sur le téléphone. Chaque langue se télécharge une fois chez Google, et son outil (ML Kit) envoie à Google des mesures techniques sur son fonctionnement, jamais le texte de ton écran. Les versions suivantes n'ont plus cet outil.</li>
     </ul>
-    <p>Rien d'autre. En dehors du magasin de thèmes et de la vérification de Dante Pro, décrits plus bas, l'éditeur ne reçoit aucune information, aucun identifiant, aucune statistique. Les services tiers cités ont leurs propres règles de confidentialité.</p>
+    <p>Rien d'autre. En dehors du magasin de thèmes et de la vérification de Dante Pro, décrits plus bas, l'éditeur ne reçoit aucune information, aucun identifiant, aucune statistique. Les services tiers cités ont leurs propres règles de confidentialité ; comme pour n'importe quel site, ils voient ton adresse IP quand Dante OS les contacte.</p>
+    <p><strong>Montre connectée (bêta, éteinte par défaut)</strong> : Dante OS parle directement en Bluetooth à la montre déjà appairée que tu choisis, sans passer par Internet. Elle reçoit l'état de tes modules, l'activité du processeur, la mémoire et la température.</p>
 
     <h2>Magasin de thèmes communautaires (facultatif)</h2>
-    <p>Regarder et installer des thèmes ne demande aucun compte. Pour publier, noter ou signaler un thème, tu te connectes avec ton compte Google. Le magasin (hébergé chez Supabase, en Europe, à Francfort) garde alors ton adresse e-mail (jamais montrée aux autres), le nom d'auteur que tu choisis, les thèmes et les captures que tu publies, tes notes et tes signalements. Les thèmes publiés et leurs captures sont publics. Ces données ne sont ni vendues ni partagées avec des tiers.</p>
+    <p>Regarder et installer des thèmes ne demande aucun compte : la liste, les aperçus et les thèmes viennent du serveur du magasin, qui compte seulement le nombre de téléchargements. Pour publier, noter ou signaler un thème, tu te connectes avec ton compte Google. Le magasin (hébergé chez Supabase, en Europe, à Francfort) garde alors ton adresse e-mail (jamais montrée aux autres), le nom d'auteur que tu choisis, les thèmes et les captures que tu publies, tes notes et tes signalements. Les thèmes publiés et leurs captures sont publics. Ces données ne sont ni vendues ni partagées avec des tiers.</p>
 
     <h2>Achats (Dante Pro)</h2>
-    <p>Sur Google Play, Dante Pro s'achète par Google Play. Le paiement est entièrement géré par Google : Dante OS ne voit jamais ta carte ni ton identité. La <a href="https://policies.google.com/privacy">politique de confidentialité de Google</a> s'applique au paiement.</p>
+    <p>Sur Google Play, Dante Pro s'achète par Google Play. Le paiement est entièrement géré par Google : Dante OS ne voit jamais ta carte ni ton identité. La <a href="https://policies.google.com/privacy">politique de confidentialité de Google</a> s'applique au paiement. L'outil d'achat de Google Play, présent dans l'application, peut envoyer à Google ses propres mesures techniques.</p>
     <p><strong>Vérification de l'achat.</strong> Pour bloquer les fausses applis d'achat, Dante OS envoie une fois le jeton de ton achat (fourni par Google) et une empreinte du téléphone au serveur Dante Pro (une fonction hébergée chez Supabase, en Europe, à Francfort). L'empreinte est calculée sur le téléphone à partir de l'identifiant Android, qui lui-même n'est jamais envoyé. Le serveur demande à Google si l'achat est réel, puis renvoie une réponse signée que l'appli garde et revérifie sans Internet. Sur Google Play, le serveur ne garde ni le jeton ni l'empreinte.</p>
-    <h2>Micro et appareil photo</h2>
-    <p>Le micro sert seulement quand tu parles à Dante IA : la reconnaissance vocale est celle d'Android (sur le téléphone quand le pack de langue est installé, sinon par le service de Google). L'appareil photo et les photos servent quand tu montres une image à Dante IA ; l'image est analysée sur le téléphone. Les contacts ne sont lus, sur le téléphone, que quand tu demandes à Dante IA d'appeler quelqu'un.</p>
+    <h2>Micro, appareil photo et contacts</h2>
+    <p>Le micro sert seulement quand tu parles à Dante IA ou au trou noir de La Constellation. C'est le service vocal d'Android qui écrit ta phrase : sur le téléphone s'il sait le faire, sinon par le service vocal de ton téléphone (souvent celui de Google). Dante OS ne garde pas ta voix.</p>
+    <p>L'appareil photo sert à lire un QR code, à montrer une image à Dante IA et à la « Fenêtre sur le réel » (ce que voit la caméra, derrière tes icônes). Tout est traité sur le téléphone, et la Fenêtre sur le réel n'enregistre rien.</p>
+    <p>Les contacts ne sont lus que sur le téléphone et n'en sortent pas : quand tu demandes à Dante IA d'appeler quelqu'un et, si tu utilises le filtre d'appels, pour laisser passer tes proches.</p>
     <h3>Photo de l'intrus (option du mode panique)</h3>
     <p>Éteinte par défaut. Si tu l'actives dans Sécurité, et seulement pendant le mode panique, la caméra de face prend une photo de la personne qui touche l'écran 10 fois pour essayer d'entrer. L'écran l'annonce. La photo est chiffrée (AES, avec une clé gardée par le téléphone), rangée dans Dante et jamais envoyée : elle ne se regarde qu'après ton empreinte, et tu peux la supprimer à tout moment.</p>
 
     <h2>Modules avec root (facultatif)</h2>
-    <p>Si ton téléphone est rooté et que tu l'autorises, certains modules (pare-feu, filtre DNS, XRay, Sécurité, processeur, batterie) exécutent des commandes avec ces droits sur ton appareil. Ils lisent des informations du système, comme le trafic de chaque application, et ne les envoient nulle part. Sans root, aucune commande root n'est jamais lancée.</p>
+    <p>Si ton téléphone est rooté et que tu l'autorises, certains modules (pare-feu, filtre DNS, XRay, Sécurité, processeur, batterie, Ménage, La Constellation) exécutent des commandes avec ces droits sur ton appareil. Ils lisent des informations du système, comme le trafic de chaque application, et ne les envoient nulle part. Sans root, aucune commande root n'est jamais lancée.</p>
 
     <h2>Permissions</h2>
     <p>Chaque permission est demandée au moment où tu utilises la fonction qui en a besoin, et se retire dans les réglages d'Android. Le Guide intégré à l'application détaille ce que chaque module lit, modifie et envoie.</p>
 
     <h2>Enfants</h2>
     <p>Dante OS s'adresse aux personnes de 16 ans et plus. Il ne collecte sciemment aucune donnée sur des enfants.</p>
+
+    <h2>Tes droits</h2>
+    <p>Les données de ton compte du magasin de thèmes sont gardées tant que ce compte existe. Tu peux demander à les voir, les corriger, les récupérer ou les effacer en écrivant à dante@danteos.fr. Si la réponse ne te convient pas, tu peux aussi t'adresser à la CNIL (cnil.fr).</p>
 
     <h2 id="suppression">Suppression du compte et des données</h2>
     <p>Dans Dante OS : Thèmes communautaires ▸ Profil ▸ « Supprimer mon compte ». Ton profil, tes thèmes publiés, leurs captures, tes notes et tes signalements sont effacés tout de suite et définitivement. Tu peux aussi supprimer un seul thème depuis sa page, ou demander la suppression par e-mail à dante@danteos.fr (traitée sous 30 jours). Désinstaller l'application efface tout ce qu'elle gardait sur ton téléphone.</p>
@@ -96,50 +110,64 @@
   <hr>
 
   <section id="en" lang="en">
-    <div class="sub">Last updated: 12 November 2026 · Dante OS on Google Play</div>
-    <div class="tldr"><strong>In short.</strong> Dante OS contains no ads or analytics and sends no crash reports. Everything it keeps stays on your phone. Two exceptions: the community theme store, if you sign in with Google to publish, rate or report, and the check of your Dante Pro purchase (a fingerprint of the phone, never its ID, and nothing is kept server-side on Google Play).</div>
+    <div class="sub">Last updated: 25 December 2026 · Dante OS on Google Play</div>
+    <div class="tldr"><strong>In short.</strong> Dante OS contains no ads, gathers no statistics about you and sends no crash reports. Everything it keeps stays on your phone. Two exceptions: the community theme store, if you sign in with Google to publish, rate or report, and the check of your Dante Pro purchase (a fingerprint of the phone, never its ID, and nothing is kept server-side on Google Play).</div>
 
-    <h2>What the app keeps on your phone</h2>
-    <p>Everything stays in the app's private storage on your device and is removed when you uninstall it:</p>
+    <h2>What the app reads and keeps on your phone</h2>
+    <p>Everything stays in the app's private storage on your device and is removed when you uninstall it. Only the files you save to your own folders yourself (a screen video, for example) stay there.</p>
     <ul>
       <li>your layout and settings (desktop, dock, pages, folders, themes, Dante FX effects, and the picture you pick for the shield);</li>
       <li>the photos and videos you pick for your Dante FX background, your desktop bubbles and frames: Dante OS keeps a copy in its private storage and sends them nowhere;</li>
-      <li>the list of your apps, for the drawer and icons;</li>
-      <li>your notifications, only if you enable notification access, for the notification center and badges;</li>
+      <li>the list of your apps, their permissions, the trackers hidden in their code and, if you grant usage access, when they are used and what they consume: for the drawer, the icons and the pages that show you what they do (the Hive, The Constellation, DEX Lab, the network audit, alerts);</li>
+      <li>your notifications, only if you enable notification access, for the notification center, the badges, the "Now playing" card and the Scam shield (see below);</li>
       <li>the data sources you add (addresses, API keys, news feeds). API keys, as well as SSH and Files passwords, are encrypted with an Android Keystore key;</li>
-      <li>your conversations with Dante AI and the memories you ask it to keep, as well as the AI model itself. The assistant runs entirely on the phone: your conversations never leave it.</li>
+      <li>your conversations with Dante AI and the memories you ask it to keep, as well as the AI model itself. The assistant runs entirely on the phone: your conversations never leave it;</li>
+      <li>The Constellation: your choices, what you changed (so it can be undone) and its alerts. To draw its map, it also reads the name, size and date of your files, if you granted file access;</li>
+      <li>the histories of your modules (news articles, network audit, DNS filter statistics).</li>
     </ul>
+
+    <h2>Scam shield: messages and calls</h2>
+    <p><strong>Messages.</strong> If you enabled notification access, the Scam shield reads the messages that arrive in your notifications (texts, messaging apps, emails) to spot scams. Everything happens on the phone, offline: no message is sent anywhere. A normal message is not kept. Only suspicious messages go into its log (the sender, the date and the beginning of the text), which you can erase. With Dante Pro, Dante AI can read a doubtful message again, still on the phone. A switch in Scam shield turns it off.</p>
+    <p><strong>Calls.</strong> Only if you choose Dante OS as the call screening app in Android: it then sees the number that calls you, to recognise telemarketing and suspicious numbers. In versions after 6.4.1, your contacts always go through, except a number you blocked yourself. Suspicious calls and the numbers you block are kept on the phone. Dante OS asks for neither access to your text messages, nor your call log, nor your location.</p>
 
     <h2>What goes over the Internet</h2>
     <p>Only what you use or set up yourself:</p>
     <ul>
-      <li><strong>Your sources</strong>: the news feeds, APIs and servers (SSH, SMB, FTP, SFTP, personal server) you add receive the requests you send them, with the keys you typed. API Store templates (for example Open-Meteo, CoinGecko, NASA) are only contacted when you test or add them.</li>
-      <li><strong>Home (Home Assistant)</strong>: if you add your Home Assistant in Data, the Home module reads the state of your shutters, lights and plugs and sends them your commands. This traffic only goes from your phone to your Home Assistant's address (usually at home, on your own network), with the token you created; neither the publisher nor anyone else receives it.</li>
+      <li><strong>Your sources</strong>: the news feeds, APIs and servers (SSH, SMB, FTP, SFTP, personal server) you add receive the requests you send them, with the keys you typed. API Store templates (for example Open-Meteo, CoinGecko, NASA) are only contacted when you test or add them. Article pictures and site icons come directly from those sites.</li>
+      <li><strong>Home (Home Assistant)</strong>: if you add your Home Assistant in Data, the Home module reads the state of your shutters, lights and plugs and sends them your commands. This traffic only goes from your phone to your Home Assistant's address (usually at home, on your own network), with the token you created; neither the publisher nor anyone else receives it. While the Home page is open, Dante OS also looks for a Bouygues Telecom Bbox on your network (at mabbox.bytel.fr, no password) to show your speed.</li>
       <li><strong>Feed finder</strong>: when you look for a site's feeds, Dante OS opens that site's pages to find them.</li>
-      <li><strong>Dante AI</strong>: the model is downloaded once from Hugging Face, when you ask for it. If you allow Internet access in its settings and your question needs it, it queries DuckDuckGo, Wikipedia or Open-Meteo with the words of your search, without any identifier.</li>
-      <li><strong>Root only</strong>: if you turn on the DNS filter, public blocklists are downloaded from their sites.</li>
+      <li><strong>Dante AI</strong>: the model is downloaded once from Hugging Face, when you ask for it. If you allow Internet access in its settings and your question needs it, it queries DuckDuckGo, Wikipedia, the pages found or Open-Meteo with the words of your search or the name of the city, without any identifier. A speed test, if you ask for one, goes through Cloudflare.</li>
+      <li><strong>Your public IP address</strong>: it is requested from api.ipify.org only if you tap "Show" in Settings.</li>
+      <li><strong>Root only</strong>: if you turn on the DNS filter, public blocklists are downloaded from GitHub. The requests it lets through go to your network's DNS server, or failing that to Cloudflare, Quad9 or Google.</li>
+      <li><strong>"Translate the screen" (root, up to version 6.4.1)</strong>: reading and translating happen on the phone. Each language is downloaded once from Google, and its tool (ML Kit) sends Google technical measurements about how it runs, never the text on your screen. Later versions no longer have this tool.</li>
     </ul>
-    <p>Nothing else. Apart from the theme store and the Dante Pro check described below, the publisher receives no information, no identifier, no statistics. The third-party services above have their own privacy rules.</p>
+    <p>Nothing else. Apart from the theme store and the Dante Pro check described below, the publisher receives no information, no identifier, no statistics. The third-party services above have their own privacy rules; as with any site, they see your IP address when Dante OS contacts them.</p>
+    <p><strong>Connected watch (beta, off by default)</strong>: Dante OS talks directly over Bluetooth to the already paired watch you choose, not over the Internet. It receives the state of your modules, the processor activity, the memory and the temperature.</p>
 
     <h2>Community theme store (optional)</h2>
-    <p>Browsing and installing themes needs no account. To publish, rate or report a theme, you sign in with your Google account. The store (hosted by Supabase in Europe, Frankfurt) then keeps your email address (never shown to others), the author name you choose, the themes and screenshots you publish, your ratings and reports. Published themes and their screenshots are public. This data is neither sold nor shared with third parties.</p>
+    <p>Browsing and installing themes needs no account: the list, the previews and the themes come from the store's server, which only counts the number of downloads. To publish, rate or report a theme, you sign in with your Google account. The store (hosted by Supabase in Europe, Frankfurt) then keeps your email address (never shown to others), the author name you choose, the themes and screenshots you publish, your ratings and reports. Published themes and their screenshots are public. This data is neither sold nor shared with third parties.</p>
 
     <h2>Purchases (Dante Pro)</h2>
-    <p>On Google Play, Dante Pro is bought through Google Play. Payment is fully handled by Google: Dante OS never sees your card or identity. <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies to the payment.</p>
+    <p>On Google Play, Dante Pro is bought through Google Play. Payment is fully handled by Google: Dante OS never sees your card or identity. <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies to the payment. Google Play's purchase tool, included in the app, may send Google its own technical measurements.</p>
     <p><strong>Purchase check.</strong> To block fake purchase apps, Dante OS sends once your purchase token (provided by Google) and a fingerprint of the phone to the Dante Pro server (a function hosted by Supabase in Europe, Frankfurt). The fingerprint is computed on the phone from the Android ID, which itself is never sent. The server asks Google whether the purchase is real, then returns a signed answer that the app keeps and checks again offline. On Google Play, the server keeps neither the token nor the fingerprint.</p>
-    <h2>Microphone and camera</h2>
-    <p>The microphone is only used when you talk to Dante AI: speech recognition is Android's own (on the phone when the language pack is installed, otherwise through Google's service). The camera and photos are used when you show a picture to Dante AI; the picture is analysed on the phone. Contacts are only read, on the phone, when you ask Dante AI to call someone.</p>
+    <h2>Microphone, camera and contacts</h2>
+    <p>The microphone is only used when you talk to Dante AI or to The Constellation's black hole. Android's voice service writes down your sentence: on the phone if it can, otherwise through your phone's voice service (often Google's). Dante OS does not keep your voice.</p>
+    <p>The camera is used to read a QR code, to show a picture to Dante AI and for the "Window on the real world" (what the camera sees, behind your icons). Everything is processed on the phone, and the Window on the real world records nothing.</p>
+    <p>Contacts are only read on the phone and never leave it: when you ask Dante AI to call someone and, if you use call screening, to let the people you know through.</p>
     <h3>Intruder photo (panic mode option)</h3>
     <p>Off by default. If you turn it on in Security, and only while panic mode is on, the front camera takes a photo of the person who touches the screen 10 times trying to get in. The screen says so. The photo is encrypted (AES, with a key kept by the phone), stored in Dante and never sent: it can only be viewed after your fingerprint, and you can delete it at any time.</p>
 
     <h2>Root modules (optional)</h2>
-    <p>If your phone is rooted and you allow it, some modules (firewall, DNS filter, XRay, Security, processor, battery) run commands with those rights on your device. They read system information, such as each app's traffic, and send it nowhere. Without root, no root command is ever run.</p>
+    <p>If your phone is rooted and you allow it, some modules (firewall, DNS filter, XRay, Security, processor, battery, Cleanup, The Constellation) run commands with those rights on your device. They read system information, such as each app's traffic, and send it nowhere. Without root, no root command is ever run.</p>
 
     <h2>Permissions</h2>
     <p>Each permission is requested when you use the feature that needs it and can be withdrawn in Android settings. The in-app Guide details what each module reads, changes and sends.</p>
 
     <h2>Children</h2>
     <p>Dante OS is meant for people aged 16 and over. It does not knowingly collect any data about children.</p>
+
+    <h2>Your rights</h2>
+    <p>The data of your theme store account is kept as long as that account exists. You can ask to see, correct, retrieve or erase it by writing to dante@danteos.fr. If the answer does not suit you, you can also contact your data protection authority (in France, the CNIL, cnil.fr).</p>
 
     <h2 id="deletion">Account and data deletion</h2>
     <p>In Dante OS: Community themes ▸ Profile ▸ "Delete my account". Your profile, published themes, their screenshots, ratings and reports are erased immediately and permanently. You can also delete a single theme from its page, or ask for deletion by email at dante@danteos.fr (handled within 30 days). Uninstalling the app erases everything it kept on your phone.</p>
